@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "R-020",
   "category": "recovery",
   "title": "Deduplicate apply and probe replay",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
+  "baseSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+  "fixSha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
   "provenance": {
-    "commitSubject": "feat(plugin): orchestrate apply and probe with automatic rollback",
-    "knownRegressionArea": "Host: apply-probe rollback orchestration"
+    "baseCommitSubject": "fix(plugin): build capability entries without a lossy cast",
+    "fixCommitSubject": "feat(plugin): orchestrate apply and probe with automatic rollback",
+    "knownRegressionArea": "Host: apply-probe rollback orchestration",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -43,6 +47,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "recovered",
@@ -59,5 +73,5 @@
     "Replay does not duplicate external side effects."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

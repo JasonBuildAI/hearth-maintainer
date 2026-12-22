@@ -137,6 +137,9 @@ const report = {
   fixtures: fixtures.map((fixture) => ({
     id: fixture.id,
     category: fixture.category,
+    baseSha: fixture.baseSha,
+    fixSha: fixture.fixSha,
+    initialFailureEvidenceState: fixture.provenance.initialFailureState,
     sha256: null,
     fixtureDigest: `sha256:${createHash("sha256").update(stableJson(fixture)).digest("hex")}`,
   })),
@@ -147,13 +150,17 @@ await writeFile(resolve(reportDir, "latest.json"), `${JSON.stringify(report, nul
   encoding: "utf8",
   mode: 0o600,
 });
+const evidenceByFixture = new Map(report.fixtures.map((fixture) => [fixture.id, fixture.initialFailureEvidenceState]));
 const table = runs
-  .map((run) => `| ${run.fixtureId} | ${run.status} | ${run.failureClassification ?? "—"} |`)
+  .map(
+    (run) =>
+      `| ${run.fixtureId} | ${run.status} | ${evidenceByFixture.get(run.fixtureId)} | ${run.failureClassification ?? "—"} |`,
+  )
   .join("\n");
 const markdown =
   `# Hearth Maintainer Eval Report\n\nGenerated: ${report.generatedAt}\n\nState: **${report.state}**\n\n` +
   `This report contains machine-generated fixture state. ${report.state === "not_run" ? "No scenario has been executed, so success, recovery, acceptance, cost and review-time metrics remain null." : "Only executed fixtures contribute to aggregate metrics."}\n\n` +
-  `| Fixture | Status | Failure classification |\n|---|---|---|\n${table}\n`;
+  `| Fixture | Status | Initial-failure evidence | Failure classification |\n|---|---|---|---|\n${table}\n`;
 await writeFile(resolve(reportDir, "latest.md"), markdown, { encoding: "utf8", mode: 0o600 });
 console.log(
   `Eval state: ${report.state}; executed ${executed.length}/${runs.length}. Report: ${resolve(reportDir, "latest.json")}`,

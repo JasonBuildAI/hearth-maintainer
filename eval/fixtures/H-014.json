@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "H-014",
   "category": "history",
   "title": "Re-inject package snapshot rollback failure",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "0382b86002f7b0c4876f798c44db901cd132852e",
+  "baseSha": "73c8ace23a74245c6349ea7776098a2b6a17c402",
+  "fixSha": "0382b86002f7b0c4876f798c44db901cd132852e",
   "provenance": {
-    "commitSubject": "fix(plugin): restore package and lockfile snapshots on rollback",
-    "knownRegressionArea": "Host: package rollback recovery"
+    "baseCommitSubject": "feat(plugin): continue creation runs on the applied generation",
+    "fixCommitSubject": "fix(plugin): restore package and lockfile snapshots on rollback",
+    "knownRegressionArea": "Host: package rollback recovery",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -64,5 +78,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

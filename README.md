@@ -19,7 +19,7 @@ Hearth Maintainer 是一个个人使用、本地运行的 Hearth 原生 `worker`
 | 维护工具 | Git 检查、失败证据、白名单 checks、证据记录、Commit、Push、PR、Merge、Reconcile、Finish |
 | 安全边界 | 任务权限快照、路径 realpath 校验、network allowlist、secret redaction、敏感路径拒绝 |
 | 外部副作用 | Commit、Push、PR、Merge 分别审批，超时后先 Reconcile，禁止盲目重试 |
-| 评测 | 30 个固定 fixture，M=8、H=7、R=5、S=5、U=5；机器校验与诚实报告 |
+| 评测 | 30 个固定 fixture，M=8、H=7、R=5、S=5、U=5；base/fix 双 SHA、直接父提交关系、check 一致性与诚实报告 |
 | 供应链 | 预构建 ESM、安装阶段无 build script、Windows/Linux CI、`npm pack --dry-run` 内容审计 |
 
 ## 本地安装
@@ -101,11 +101,12 @@ Hearth 中的插件配置示例：
 
 ```powershell
 npm run eval:check
+npm run eval:provenance
 npm run eval
 npm run dogfood:status
 ```
 
-`npm run eval` 默认只验证 fixture 并生成 `not_run` 报告。只有设置 `HEARTH_MAINTAINER_EVAL_BIN` 并显式运行 `node scripts/run-eval.mjs --run`，外部评测适配器才会接收 fixture 并返回机器结果。未实际运行的成功率、恢复率、成本与人工审查时间保持 `null`。
+`npm run eval:check` 校验 fixture schema、双 SHA、check 归属和证据状态。`npm run eval:provenance` 需要同机 `D:\App\hearth-os` 检出或 `HEARTH_OS_ROOT`，并验证每个 `baseSha` 确实是 `fixSha` 的 Git 父提交。当前 30 个 fixture 都标记为 `defined_not_run`，初始失败证据状态是 `not_observed`。`npm run eval` 只生成 `not_run` 报告。只有设置 `HEARTH_MAINTAINER_EVAL_BIN` 并显式运行 `node scripts/run-eval.mjs --run`，外部评测适配器才会接收 fixture 并返回机器结果。未实际运行的成功率、恢复率、成本与人工审查时间保持 `null`。
 
 三周 dogfood 尚未开始。`docs/dogfood/ledger.json` 中的 20 行都是计划槽位，所有观测字段为 `null`。
 
@@ -117,6 +118,8 @@ npm run dogfood:status
 - [评测说明](eval/README.md)
 - [Dogfood 计划与账本](docs/dogfood/README.md)
 - [实施状态与后续路线](docs/status.md)
+- [已完成交接](HANDOFF_COMPLETED.md)
+- [未完成工作交接](HANDOFF_REMAINING.md)
 
 ## License
 

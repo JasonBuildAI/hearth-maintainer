@@ -113,10 +113,11 @@ planning 模式的工具面只有 `maintainer_inspect_repo` 与 `maintainer_read
 
 ```powershell
 npm run eval:check
+npm run eval:provenance
 npm run eval
 ```
 
-默认报告明确标记 30 个 fixture 均未运行。真实执行需要外部适配器：
+`eval:check` 不依赖 Hearth OS 工作树，只验证 fixture 和 provenance 数据。`eval:provenance` 默认读取 `D:\App\hearth-os`，也可通过 `HEARTH_OS_ROOT` 指定检出，并验证修复提交的直接父提交。默认报告明确标记 30 个 fixture 均未运行。真实执行需要外部适配器：
 
 ```powershell
 $env:HEARTH_MAINTAINER_EVAL_BIN = "D:/tools/hearth-eval-adapter.exe"

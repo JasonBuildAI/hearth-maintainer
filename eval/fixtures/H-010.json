@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "H-010",
   "category": "history",
   "title": "Re-inject first-party generation refresh failure",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "1ec009e8213a9d8d3e57f82880bdab5568e55417",
+  "baseSha": "4991f08303586bc0f919c8516db03f4940985aae",
+  "fixSha": "1ec009e8213a9d8d3e57f82880bdab5568e55417",
   "provenance": {
-    "commitSubject": "fix(plugin): refresh the generation when first-party manifests change",
-    "knownRegressionArea": "Host: plugin generation refresh"
+    "baseCommitSubject": "fix(web): simplify the plugin center with Chinese grouped cards",
+    "fixCommitSubject": "fix(plugin): refresh the generation when first-party manifests change",
+    "knownRegressionArea": "Host: plugin generation refresh",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -64,5 +78,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

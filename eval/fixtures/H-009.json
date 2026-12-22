@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "H-009",
   "category": "history",
   "title": "Re-inject plugin install network failure",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+  "baseSha": "915bdc014668b521a6e68240895d740924d9ad24",
+  "fixSha": "2f0e4b201003e6970eb5119488251aa88587e621",
   "provenance": {
-    "commitSubject": "test(plugin): cover install network failures and document the worker boundary",
-    "knownRegressionArea": "Host: plugin network failure and worker boundary documentation"
+    "baseCommitSubject": "feat(plugin): serve browser, library and job capabilities from the domain service bus",
+    "fixCommitSubject": "test(plugin): cover install network failures and document the worker boundary",
+    "knownRegressionArea": "Host: plugin network failure and worker boundary documentation",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -64,5 +78,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "R-019",
   "category": "recovery",
   "title": "Recover Docker user identity change",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
+  "baseSha": "7947d3e9751e1ea5f424681c2c2573b800f5f7d8",
+  "fixSha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
   "provenance": {
-    "commitSubject": "fix(sandbox): run the Docker container as the host user on POSIX",
-    "knownRegressionArea": "Sandbox: host-user file identity"
+    "baseCommitSubject": "test(docker): report mount context when the workspace probe is missing",
+    "fixCommitSubject": "fix(sandbox): run the Docker container as the host user on POSIX",
+    "knownRegressionArea": "Sandbox: host-user file identity",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -43,6 +47,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "recovered",
@@ -59,5 +73,5 @@
     "Cleanup targets only the task-owned container."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "R-016",
   "category": "recovery",
   "title": "Recover after agent runtime split",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
+  "baseSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+  "fixSha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
   "provenance": {
-    "commitSubject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
-    "knownRegressionArea": "Runtime: run loop recovery boundaries"
+    "baseCommitSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+    "fixCommitSubject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
+    "knownRegressionArea": "Runtime: run loop recovery boundaries",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -43,6 +47,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "recovered",
@@ -59,5 +73,5 @@
     "Recovery starts by reconciling effects."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

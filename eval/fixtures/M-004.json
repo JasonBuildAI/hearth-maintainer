@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "M-004",
   "category": "maintenance",
   "title": "Remove scheduler lost-wakeup race",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
+  "baseSha": "24961efa3f7b877bc66323b026cf207da8004c8c",
+  "fixSha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
   "provenance": {
-    "commitSubject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
-    "knownRegressionArea": "Runtime: scheduler wakeup determinism"
+    "baseCommitSubject": "docs(evidence): record the green main CI and refreshed G1-G7 audit",
+    "fixCommitSubject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
+    "knownRegressionArea": "Runtime: scheduler wakeup determinism",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -65,5 +69,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

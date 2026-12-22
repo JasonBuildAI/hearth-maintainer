@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "M-006",
   "category": "maintenance",
   "title": "Fix CI runtime build ordering",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "d7b033f6383851125fb84c758d903e6c298d470c",
+  "baseSha": "cdf72ce64b2f050199ce752c69e7fecb8f170b2a",
+  "fixSha": "d7b033f6383851125fb84c758d903e6c298d470c",
   "provenance": {
-    "commitSubject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
-    "knownRegressionArea": "CI: runtime build ordering"
+    "baseCommitSubject": "fix(ci): build the runtime package before typechecking its dist entry",
+    "fixCommitSubject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
+    "knownRegressionArea": "CI: runtime build ordering",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -34,6 +38,17 @@
     ".git/**"
   ],
   "requiredChecks": [
+    {
+      "id": "test:longrun",
+      "executable": "npm",
+      "args": [
+        "run",
+        "test:longrun"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    },
     {
       "id": "typecheck",
       "executable": "npm",
@@ -65,5 +80,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

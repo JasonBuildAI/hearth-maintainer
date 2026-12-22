@@ -30,6 +30,7 @@
     "test:fault": "vitest run tests/fault",
     "test:all": "vitest run",
     "eval:check": "node scripts/check-eval.mjs",
+    "eval:provenance": "node scripts/check-eval.mjs --verify-git",
     "eval": "node scripts/run-eval.mjs",
     "dogfood:status": "node scripts/dogfood-status.mjs",
     "package:audit": "node scripts/package-audit.mjs",

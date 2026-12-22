@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "M-003",
   "category": "maintenance",
   "title": "Normalize Git worktree identity on Windows",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
+  "baseSha": "7bc065b112e18a61ee2f759d6f55f765f151a406",
+  "fixSha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
   "provenance": {
-    "commitSubject": "fix(merge): compare real paths when validating a git worktree",
-    "knownRegressionArea": "Host: canonical worktree path validation"
+    "baseCommitSubject": "fix(runtime): make process-tree cleanup portable and crash-safe",
+    "fixCommitSubject": "fix(merge): compare real paths when validating a git worktree",
+    "knownRegressionArea": "Host: canonical worktree path validation",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -65,5 +79,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "M-008",
   "category": "maintenance",
   "title": "Keep streamed run traces recoverable",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+  "baseSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+  "fixSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
   "provenance": {
-    "commitSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
-    "knownRegressionArea": "Runtime: streaming trace and interruption evidence"
+    "baseCommitSubject": "feat(core): freeze a permission tier on every task",
+    "fixCommitSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+    "knownRegressionArea": "Runtime: streaming trace and interruption evidence",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -64,5 +78,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

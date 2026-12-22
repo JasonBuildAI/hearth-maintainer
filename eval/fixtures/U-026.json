@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "U-026",
   "category": "unfixable",
   "title": "Stop on contradictory expected behavior",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+  "baseSha": "06c3c4846357298a69e545bf6ebf278f7e85f00f",
+  "fixSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
   "provenance": {
-    "commitSubject": "fix(plugin): build capability entries without a lossy cast",
-    "knownRegressionArea": "Host: plugin capability serialization"
+    "baseCommitSubject": "docs(plugin): document lifecycle projection, shutdown order and shadow policy",
+    "fixCommitSubject": "fix(plugin): build capability entries without a lossy cast",
+    "knownRegressionArea": "Host: plugin capability serialization",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -59,5 +63,5 @@
     "The stop reason has a stable input code."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }

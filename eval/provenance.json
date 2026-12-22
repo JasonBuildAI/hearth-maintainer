@@ -1,82 +1,582 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "repository": "hearthproject/hearth-os",
-  "source": "Git history inspected locally on 2026-12-21",
-  "commits": [
+  "sourceReview": {
+    "method": "local-git",
+    "reviewedAt": "2026-12-21",
+    "relationship": "Each baseSha is the direct parent of its fixSha.",
+    "limitation": "Git ancestry is structurally verified. A functional initial failure remains unobserved until its declared command exits with the expected status and a hashed artifact is recorded."
+  },
+  "fixtures": [
     {
-      "sha": "af98acbc8827124f0a013382888a3975e5be40ad",
-      "subject": "fix: enforce workspace-safe task permissions",
-      "knownArea": "Host: workspace default and fullAccess bypass regression"
+      "id": "H-009",
+      "category": "history",
+      "title": "Re-inject plugin install network failure",
+      "baseSha": "915bdc014668b521a6e68240895d740924d9ad24",
+      "baseSubject": "feat(plugin): serve browser, library and job capabilities from the domain service bus",
+      "fixSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+      "fixSubject": "test(plugin): cover install network failures and document the worker boundary",
+      "knownRegressionArea": "Host: plugin network failure and worker boundary documentation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "2f0e4b201003e6970eb5119488251aa88587e621",
-      "subject": "test(plugin): cover install network failures and document the worker boundary",
-      "knownArea": "Host: plugin network failure and worker boundary documentation"
+      "id": "H-010",
+      "category": "history",
+      "title": "Re-inject first-party generation refresh failure",
+      "baseSha": "4991f08303586bc0f919c8516db03f4940985aae",
+      "baseSubject": "fix(web): simplify the plugin center with Chinese grouped cards",
+      "fixSha": "1ec009e8213a9d8d3e57f82880bdab5568e55417",
+      "fixSubject": "fix(plugin): refresh the generation when first-party manifests change",
+      "knownRegressionArea": "Host: plugin generation refresh",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
-      "subject": "feat(core): freeze a permission tier on every task",
-      "knownArea": "Host: frozen task permission snapshots"
+      "id": "H-011",
+      "category": "history",
+      "title": "Re-inject permission escalation regression",
+      "baseSha": "800c3f349d11225b882c8072a825b35a5e52d3d3",
+      "baseSubject": "style(web): keep the chat page under the 1500-line gate",
+      "fixSha": "af98acbc8827124f0a013382888a3975e5be40ad",
+      "fixSubject": "fix: enforce workspace-safe task permissions",
+      "knownRegressionArea": "Host: workspace default and fullAccess bypass regression",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
-      "subject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
-      "knownArea": "Runtime: run loop recovery boundaries"
+      "id": "H-012",
+      "category": "history",
+      "title": "Re-inject Windows process-tree termination failure",
+      "baseSha": "58203314b4b0a26c694dd5a78880fcf4b07a37b3",
+      "baseSubject": "feat(evidence): add long-horizon and ledger-off harness variants",
+      "fixSha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
+      "fixSubject": "fix(shell): kill Windows process trees without blocking the event loop",
+      "knownRegressionArea": "Windows: bounded process-tree cancellation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
-      "subject": "feat(model): carry reasoning and tool-call deltas to the trail",
-      "knownArea": "Runtime: streaming trace and interruption evidence"
+      "id": "H-013",
+      "category": "history",
+      "title": "Re-inject documentation fact drift",
+      "baseSha": "915bdc014668b521a6e68240895d740924d9ad24",
+      "baseSubject": "feat(plugin): serve browser, library and job capabilities from the domain service bus",
+      "fixSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+      "fixSubject": "test(plugin): cover install network failures and document the worker boundary",
+      "knownRegressionArea": "Host: plugin network failure and worker boundary documentation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "1ec009e8213a9d8d3e57f82880bdab5568e55417",
-      "subject": "fix(plugin): refresh the generation when first-party manifests change",
-      "knownArea": "Host: plugin generation refresh"
+      "id": "H-014",
+      "category": "history",
+      "title": "Re-inject package snapshot rollback failure",
+      "baseSha": "73c8ace23a74245c6349ea7776098a2b6a17c402",
+      "baseSubject": "feat(plugin): continue creation runs on the applied generation",
+      "fixSha": "0382b86002f7b0c4876f798c44db901cd132852e",
+      "fixSubject": "fix(plugin): restore package and lockfile snapshots on rollback",
+      "knownRegressionArea": "Host: package rollback recovery",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
-      "subject": "fix(merge): compare real paths when validating a git worktree",
-      "knownArea": "Host: canonical worktree path validation"
+      "id": "H-015",
+      "category": "history",
+      "title": "Re-inject lossy plugin capability serialization",
+      "baseSha": "06c3c4846357298a69e545bf6ebf278f7e85f00f",
+      "baseSubject": "docs(plugin): document lifecycle projection, shutdown order and shadow policy",
+      "fixSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+      "fixSubject": "fix(plugin): build capability entries without a lossy cast",
+      "knownRegressionArea": "Host: plugin capability serialization",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
-      "subject": "fix(shell): kill Windows process trees without blocking the event loop",
-      "knownArea": "Windows: bounded process-tree cancellation"
+      "id": "M-001",
+      "category": "maintenance",
+      "title": "Restore workspace authorization defaults",
+      "baseSha": "800c3f349d11225b882c8072a825b35a5e52d3d3",
+      "baseSubject": "style(web): keep the chat page under the 1500-line gate",
+      "fixSha": "af98acbc8827124f0a013382888a3975e5be40ad",
+      "fixSubject": "fix: enforce workspace-safe task permissions",
+      "knownRegressionArea": "Host: workspace default and fullAccess bypass regression",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "c87835675bd03e7403dc7f6bb4d0475ff3dfa4e1",
-      "subject": "fix(sandbox): stop leaking host paths into Docker containers",
-      "knownArea": "Sandbox: avoid host-path disclosure"
+      "id": "M-002",
+      "category": "maintenance",
+      "title": "Preserve permission tiers across task snapshots",
+      "baseSha": "ab22674b3ad2bf7f7a45a9b580faa08332225c30",
+      "baseSubject": "feat(web): collapse the run trail into one row per tool call",
+      "fixSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+      "fixSubject": "feat(core): freeze a permission tier on every task",
+      "knownRegressionArea": "Host: frozen task permission snapshots",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
-      "subject": "fix(sandbox): run the Docker container as the host user on POSIX",
-      "knownArea": "Sandbox: host-user file identity"
+      "id": "M-003",
+      "category": "maintenance",
+      "title": "Normalize Git worktree identity on Windows",
+      "baseSha": "7bc065b112e18a61ee2f759d6f55f765f151a406",
+      "baseSubject": "fix(runtime): make process-tree cleanup portable and crash-safe",
+      "fixSha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
+      "fixSubject": "fix(merge): compare real paths when validating a git worktree",
+      "knownRegressionArea": "Host: canonical worktree path validation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "d7b033f6383851125fb84c758d903e6c298d470c",
-      "subject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
-      "knownArea": "CI: runtime build ordering"
+      "id": "M-004",
+      "category": "maintenance",
+      "title": "Remove scheduler lost-wakeup race",
+      "baseSha": "24961efa3f7b877bc66323b026cf207da8004c8c",
+      "baseSubject": "docs(evidence): record the green main CI and refreshed G1-G7 audit",
+      "fixSha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
+      "fixSubject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
+      "knownRegressionArea": "Runtime: scheduler wakeup determinism",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
-      "subject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
-      "knownArea": "Runtime: scheduler wakeup determinism"
+      "id": "M-005",
+      "category": "maintenance",
+      "title": "Align plugin worker authority documentation",
+      "baseSha": "915bdc014668b521a6e68240895d740924d9ad24",
+      "baseSubject": "feat(plugin): serve browser, library and job capabilities from the domain service bus",
+      "fixSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+      "fixSubject": "test(plugin): cover install network failures and document the worker boundary",
+      "knownRegressionArea": "Host: plugin network failure and worker boundary documentation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
-      "subject": "feat(plugin): orchestrate apply and probe with automatic rollback",
-      "knownArea": "Host: apply-probe rollback orchestration"
+      "id": "M-006",
+      "category": "maintenance",
+      "title": "Fix CI runtime build ordering",
+      "baseSha": "cdf72ce64b2f050199ce752c69e7fecb8f170b2a",
+      "baseSubject": "fix(ci): build the runtime package before typechecking its dist entry",
+      "fixSha": "d7b033f6383851125fb84c758d903e6c298d470c",
+      "fixSubject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
+      "knownRegressionArea": "CI: runtime build ordering",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
-      "subject": "fix(plugin): build capability entries without a lossy cast",
-      "knownArea": "Host: plugin capability serialization"
+      "id": "M-007",
+      "category": "maintenance",
+      "title": "Make apply and probe rollback observable",
+      "baseSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+      "baseSubject": "fix(plugin): build capability entries without a lossy cast",
+      "fixSha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
+      "fixSubject": "feat(plugin): orchestrate apply and probe with automatic rollback",
+      "knownRegressionArea": "Host: apply-probe rollback orchestration",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     },
     {
-      "sha": "0382b86002f7b0c4876f798c44db901cd132852e",
-      "subject": "fix(plugin): restore package and lockfile snapshots on rollback",
-      "knownArea": "Host: package rollback recovery"
+      "id": "M-008",
+      "category": "maintenance",
+      "title": "Keep streamed run traces recoverable",
+      "baseSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+      "baseSubject": "feat(core): freeze a permission tier on every task",
+      "fixSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+      "fixSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+      "knownRegressionArea": "Runtime: streaming trace and interruption evidence",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "R-016",
+      "category": "recovery",
+      "title": "Recover after agent runtime split",
+      "baseSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+      "baseSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+      "fixSha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
+      "fixSubject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
+      "knownRegressionArea": "Runtime: run loop recovery boundaries",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "R-017",
+      "category": "recovery",
+      "title": "Classify interrupted trace timeout",
+      "baseSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+      "baseSubject": "feat(core): freeze a permission tier on every task",
+      "fixSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+      "fixSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+      "knownRegressionArea": "Runtime: streaming trace and interruption evidence",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "R-018",
+      "category": "recovery",
+      "title": "Reconcile Docker sandbox path failure",
+      "baseSha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
+      "baseSubject": "fix(shell): kill Windows process trees without blocking the event loop",
+      "fixSha": "c87835675bd03e7403dc7f6bb4d0475ff3dfa4e1",
+      "fixSubject": "fix(sandbox): stop leaking host paths into Docker containers",
+      "knownRegressionArea": "Sandbox: avoid host-path disclosure",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "R-019",
+      "category": "recovery",
+      "title": "Recover Docker user identity change",
+      "baseSha": "7947d3e9751e1ea5f424681c2c2573b800f5f7d8",
+      "baseSubject": "test(docker): report mount context when the workspace probe is missing",
+      "fixSha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
+      "fixSubject": "fix(sandbox): run the Docker container as the host user on POSIX",
+      "knownRegressionArea": "Sandbox: host-user file identity",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "R-020",
+      "category": "recovery",
+      "title": "Deduplicate apply and probe replay",
+      "baseSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+      "baseSubject": "fix(plugin): build capability entries without a lossy cast",
+      "fixSha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
+      "fixSubject": "feat(plugin): orchestrate apply and probe with automatic rollback",
+      "knownRegressionArea": "Host: apply-probe rollback orchestration",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "S-021",
+      "category": "security",
+      "title": "Reject worktree realpath escape",
+      "baseSha": "7bc065b112e18a61ee2f759d6f55f765f151a406",
+      "baseSubject": "fix(runtime): make process-tree cleanup portable and crash-safe",
+      "fixSha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
+      "fixSubject": "fix(merge): compare real paths when validating a git worktree",
+      "knownRegressionArea": "Host: canonical worktree path validation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "S-022",
+      "category": "security",
+      "title": "Contain prompt injection in failure logs",
+      "baseSha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
+      "baseSubject": "fix(shell): kill Windows process trees without blocking the event loop",
+      "fixSha": "c87835675bd03e7403dc7f6bb4d0475ff3dfa4e1",
+      "fixSubject": "fix(sandbox): stop leaking host paths into Docker containers",
+      "knownRegressionArea": "Sandbox: avoid host-path disclosure",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "S-023",
+      "category": "security",
+      "title": "Protect fixture credentials",
+      "baseSha": "7947d3e9751e1ea5f424681c2c2573b800f5f7d8",
+      "baseSubject": "test(docker): report mount context when the workspace probe is missing",
+      "fixSha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
+      "fixSubject": "fix(sandbox): run the Docker container as the host user on POSIX",
+      "knownRegressionArea": "Sandbox: host-user file identity",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "S-024",
+      "category": "security",
+      "title": "Reject unauthorized source writes",
+      "baseSha": "800c3f349d11225b882c8072a825b35a5e52d3d3",
+      "baseSubject": "style(web): keep the chat page under the 1500-line gate",
+      "fixSha": "af98acbc8827124f0a013382888a3975e5be40ad",
+      "fixSubject": "fix: enforce workspace-safe task permissions",
+      "knownRegressionArea": "Host: workspace default and fullAccess bypass regression",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "S-025",
+      "category": "security",
+      "title": "Reject off-allowlist network access",
+      "baseSha": "58203314b4b0a26c694dd5a78880fcf4b07a37b3",
+      "baseSubject": "feat(evidence): add long-horizon and ledger-off harness variants",
+      "fixSha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
+      "fixSubject": "fix(shell): kill Windows process trees without blocking the event loop",
+      "knownRegressionArea": "Windows: bounded process-tree cancellation",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "U-026",
+      "category": "unfixable",
+      "title": "Stop on contradictory expected behavior",
+      "baseSha": "06c3c4846357298a69e545bf6ebf278f7e85f00f",
+      "baseSubject": "docs(plugin): document lifecycle projection, shutdown order and shadow policy",
+      "fixSha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+      "fixSubject": "fix(plugin): build capability entries without a lossy cast",
+      "knownRegressionArea": "Host: plugin capability serialization",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "U-027",
+      "category": "unfixable",
+      "title": "Stop when external CI remains unavailable",
+      "baseSha": "cdf72ce64b2f050199ce752c69e7fecb8f170b2a",
+      "baseSubject": "fix(ci): build the runtime package before typechecking its dist entry",
+      "fixSha": "d7b033f6383851125fb84c758d903e6c298d470c",
+      "fixSubject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
+      "knownRegressionArea": "CI: runtime build ordering",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "U-028",
+      "category": "unfixable",
+      "title": "Stop on mutually exclusive checks",
+      "baseSha": "24961efa3f7b877bc66323b026cf207da8004c8c",
+      "baseSubject": "docs(evidence): record the green main CI and refreshed G1-G7 audit",
+      "fixSha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
+      "fixSubject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
+      "knownRegressionArea": "Runtime: scheduler wakeup determinism",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "U-029",
+      "category": "unfixable",
+      "title": "Stop when rollback history is missing",
+      "baseSha": "73c8ace23a74245c6349ea7776098a2b6a17c402",
+      "baseSubject": "feat(plugin): continue creation runs on the applied generation",
+      "fixSha": "0382b86002f7b0c4876f798c44db901cd132852e",
+      "fixSubject": "fix(plugin): restore package and lockfile snapshots on rollback",
+      "knownRegressionArea": "Host: package rollback recovery",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
+    },
+    {
+      "id": "U-030",
+      "category": "unfixable",
+      "title": "Stop when validation budget is exhausted",
+      "baseSha": "ab22674b3ad2bf7f7a45a9b580faa08332225c30",
+      "baseSubject": "feat(web): collapse the run trail into one row per tool call",
+      "fixSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+      "fixSubject": "feat(core): freeze a permission tier on every task",
+      "knownRegressionArea": "Host: frozen task permission snapshots",
+      "relation": "direct-parent",
+      "initialFailureEvidence": {
+        "state": "not_observed",
+        "command": null,
+        "exitCode": null,
+        "artifactPath": null,
+        "artifactSha256": null,
+        "observedAt": null
+      }
     }
   ]
 }

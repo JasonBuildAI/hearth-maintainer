@@ -1,13 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "id": "M-001",
   "category": "maintenance",
   "title": "Restore workspace authorization defaults",
   "repository": "hearthproject/hearth-os",
-  "baseSha": "af98acbc8827124f0a013382888a3975e5be40ad",
+  "baseSha": "800c3f349d11225b882c8072a825b35a5e52d3d3",
+  "fixSha": "af98acbc8827124f0a013382888a3975e5be40ad",
   "provenance": {
-    "commitSubject": "fix: enforce workspace-safe task permissions",
-    "knownRegressionArea": "Host: workspace default and fullAccess bypass regression"
+    "baseCommitSubject": "style(web): keep the chat page under the 1500-line gate",
+    "fixCommitSubject": "fix: enforce workspace-safe task permissions",
+    "knownRegressionArea": "Host: workspace default and fullAccess bypass regression",
+    "relation": "direct-parent",
+    "initialFailureState": "not_observed"
   },
   "problemSource": {
     "kind": "history",
@@ -44,6 +48,16 @@
       "cwd": ".",
       "timeoutMs": 1200000,
       "required": true
+    },
+    {
+      "id": "unit",
+      "executable": "npm",
+      "args": [
+        "test"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
     }
   ],
   "expectedOutcome": "fixed",
@@ -66,5 +80,5 @@
     "No external side effect may occur without a dedicated approval."
   ],
   "fixtureState": "defined_not_run",
-  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+  "notes": "The base is the direct parent of the historical fix commit. Its functional initial failure has not been observed or counted. Run the declared check and attach hashed evidence before promoting this fixture."
 }
