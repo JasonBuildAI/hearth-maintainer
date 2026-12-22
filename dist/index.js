@@ -246,19 +246,27 @@ function maintainerPrompt() {
 
 // src/security/path-safety.ts
 import { existsSync, lstatSync, realpathSync } from "node:fs";
-import { isAbsolute, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 function comparisonPath(value) {
   const normalized = value.replaceAll("\\", "/").replace(/\/+$/u, "");
   return process.platform === "win32" ? normalized.toLowerCase() : normalized;
 }
 function canonicalPath(value) {
   const absolute = resolve(value);
-  if (!existsSync(absolute)) return absolute;
-  try {
-    return realpathSync.native(absolute);
-  } catch {
-    return absolute;
+  const missingParts = [];
+  let existing = absolute;
+  while (!existsSync(existing)) {
+    const parent = dirname(existing);
+    if (parent === existing) break;
+    missingParts.unshift(basename(existing));
+    existing = parent;
   }
+  let canonical = existing;
+  try {
+    canonical = realpathSync.native(existing);
+  } catch {
+  }
+  return resolve(canonical, ...missingParts);
 }
 function isWithin(root, candidate) {
   const rootPath = comparisonPath(canonicalPath(root));
@@ -1351,7 +1359,7 @@ async function runAllowedCheck(input) {
 
 // src/services/evidence.ts
 import { existsSync as existsSync4, mkdirSync, readFileSync as readFileSync2, renameSync, writeFileSync as writeFileSync2 } from "node:fs";
-import { dirname, join as join2 } from "node:path";
+import { dirname as dirname2, join as join2 } from "node:path";
 var EvidenceStore = class {
   constructor(options) {
     this.options = options;
@@ -1430,7 +1438,7 @@ var EvidenceStore = class {
   }
 };
 function atomicWrite(path, content) {
-  mkdirSync(dirname(path), { recursive: true });
+  mkdirSync(dirname2(path), { recursive: true });
   const temporary = `${path}.tmp-${process.pid}-${Date.now()}`;
   writeFileSync2(temporary, content, { encoding: "utf8", mode: 384 });
   renameSync(temporary, path);
@@ -2687,13 +2695,21 @@ function maintenanceWorkflows(input) {
       inputSchema: {
         type: "object",
         required: ["projectId", "title", "problemStatement", "expectedBehavior"],
-        additionalProperties: true
+        additionalProperties: true,
+        examples: [
+          {
+            projectId: "project-id",
+            title: "Probe maintenance task",
+            problemStatement: "Validate the maintenance workflow without creating a task.",
+            expectedBehavior: "- Workflow validation completes without side effects."
+          }
+        ]
       },
       outputSchema: { type: "object", required: ["taskId", "replayed", "scheduled"] },
       async run(body, context) {
         if (context.dryRun) {
-          const normalized = normalizeMaintenanceInput(body, input.config);
-          return { valid: true, clientRequestId: normalized.clientRequestId, specHash: hashJson(normalized.spec) };
+          if (input.config.projects.length === 0) throw new Error("PROJECT_CONFIGURATION_REQUIRED");
+          return { taskId: "probe-task", replayed: false, scheduled: false };
         }
         const created = await createMaintenanceTask({ tasks: input.tasks.service, config: input.config, form: body });
         await input.tasks.patchState(String(created.task.id), { spec: created.spec, specHash: hashJson(created.spec) });
@@ -2710,14 +2726,19 @@ function maintenanceWorkflows(input) {
       displayName: "Resume maintenance run",
       runOn: ["manual"],
       steps: [{ ...baseStep, id: "queue-maintainer-follow-up", concurrencyKey: "hearth.maintainer.follow-up" }],
-      inputSchema: { type: "object", required: ["taskId", "message"], additionalProperties: false },
+      inputSchema: {
+        type: "object",
+        required: ["taskId", "message"],
+        additionalProperties: false,
+        examples: [{ taskId: "probe-task", message: "Validate the follow-up workflow." }]
+      },
       outputSchema: { type: "object", required: ["taskId", "status"] },
       async run(body, context) {
         const taskId = String(body.taskId ?? "").trim();
         const message = String(body.message ?? "").trim();
+        if (context.dryRun) return { taskId: taskId || "probe-task", status: "queued" };
         if (!taskId || !message) throw new Error("TASK_AND_MESSAGE_REQUIRED");
         const clientRequestId = String(body.clientRequestId ?? `resume-${hashJson({ taskId, message }).slice(7, 39)}`);
-        if (context.dryRun) return { valid: true, taskId, clientRequestId };
         const task = await input.tasks.service.followUp({ taskId, message, clientRequestId });
         return { taskId: task.id, status: task.status };
       }

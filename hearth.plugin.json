@@ -441,7 +441,15 @@
         "inputSchema": {
           "type": "object",
           "required": ["projectId", "title", "problemStatement", "expectedBehavior"],
-          "additionalProperties": true
+          "additionalProperties": true,
+          "examples": [
+            {
+              "projectId": "project-id",
+              "title": "Probe maintenance task",
+              "problemStatement": "Validate the maintenance workflow without creating a task.",
+              "expectedBehavior": "- Workflow validation completes without side effects."
+            }
+          ]
         },
         "outputSchema": {
           "type": "object",
@@ -470,7 +478,13 @@
         "inputSchema": {
           "type": "object",
           "required": ["taskId", "message"],
-          "additionalProperties": false
+          "additionalProperties": false,
+          "examples": [
+            {
+              "taskId": "probe-task",
+              "message": "Validate the follow-up workflow."
+            }
+          ]
         },
         "outputSchema": {
           "type": "object",
