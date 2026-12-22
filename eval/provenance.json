@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "repository": "hearthproject/hearth-os",
+  "source": "Git history inspected locally on 2026-12-21",
+  "commits": [
+    {
+      "sha": "af98acbc8827124f0a013382888a3975e5be40ad",
+      "subject": "fix: enforce workspace-safe task permissions",
+      "knownArea": "Host: workspace default and fullAccess bypass regression"
+    },
+    {
+      "sha": "2f0e4b201003e6970eb5119488251aa88587e621",
+      "subject": "test(plugin): cover install network failures and document the worker boundary",
+      "knownArea": "Host: plugin network failure and worker boundary documentation"
+    },
+    {
+      "sha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+      "subject": "feat(core): freeze a permission tier on every task",
+      "knownArea": "Host: frozen task permission snapshots"
+    },
+    {
+      "sha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
+      "subject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
+      "knownArea": "Runtime: run loop recovery boundaries"
+    },
+    {
+      "sha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+      "subject": "feat(model): carry reasoning and tool-call deltas to the trail",
+      "knownArea": "Runtime: streaming trace and interruption evidence"
+    },
+    {
+      "sha": "1ec009e8213a9d8d3e57f82880bdab5568e55417",
+      "subject": "fix(plugin): refresh the generation when first-party manifests change",
+      "knownArea": "Host: plugin generation refresh"
+    },
+    {
+      "sha": "bdbb4df75f37b7d2af766d4bc16008bf52c07319",
+      "subject": "fix(merge): compare real paths when validating a git worktree",
+      "knownArea": "Host: canonical worktree path validation"
+    },
+    {
+      "sha": "ff28d1e92df395ffb82588dd409d8e77d9584bee",
+      "subject": "fix(shell): kill Windows process trees without blocking the event loop",
+      "knownArea": "Windows: bounded process-tree cancellation"
+    },
+    {
+      "sha": "c87835675bd03e7403dc7f6bb4d0475ff3dfa4e1",
+      "subject": "fix(sandbox): stop leaking host paths into Docker containers",
+      "knownArea": "Sandbox: avoid host-path disclosure"
+    },
+    {
+      "sha": "6c257281b665f50232ee13a012eac9abdf0fa02c",
+      "subject": "fix(sandbox): run the Docker container as the host user on POSIX",
+      "knownArea": "Sandbox: host-user file identity"
+    },
+    {
+      "sha": "d7b033f6383851125fb84c758d903e6c298d470c",
+      "subject": "fix(ci): prebuild the runtime before isolated sandbox and long-run suites",
+      "knownArea": "CI: runtime build ordering"
+    },
+    {
+      "sha": "b21ba79a88b8607eaff92fa7fed525d431d1bc63",
+      "subject": "fix(scheduler): prevent lost wakeups and deflake mode-matrix runtime test",
+      "knownArea": "Runtime: scheduler wakeup determinism"
+    },
+    {
+      "sha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
+      "subject": "feat(plugin): orchestrate apply and probe with automatic rollback",
+      "knownArea": "Host: apply-probe rollback orchestration"
+    },
+    {
+      "sha": "fe6cc04c9b63ea9770153a4f016523fae96b715d",
+      "subject": "fix(plugin): build capability entries without a lossy cast",
+      "knownArea": "Host: plugin capability serialization"
+    },
+    {
+      "sha": "0382b86002f7b0c4876f798c44db901cd132852e",
+      "subject": "fix(plugin): restore package and lockfile snapshots on rollback",
+      "knownArea": "Host: package rollback recovery"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "R-020",
+  "category": "recovery",
+  "title": "Deduplicate apply and probe replay",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "9077697b41efa19fefd53d616dcd1fc8481ae2cd",
+  "provenance": {
+    "commitSubject": "feat(plugin): orchestrate apply and probe with automatic rollback",
+    "knownRegressionArea": "Host: apply-probe rollback orchestration"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:9077697b41efa19fefd53d616dcd1fc8481ae2cd"
+  },
+  "problemStatement": "The same apply-and-probe request is replayed after the first response is lost.",
+  "expectedBehavior": [
+    "The replay returns the original operation or settled state.",
+    "No second package install or generation is created."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "apps/server/src/plugin-*.ts",
+    "packages/plugin-manager/src/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "recovered",
+  "allowedSideEffects": [],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Idempotency keys are durable.",
+    "Replay does not duplicate external side effects."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

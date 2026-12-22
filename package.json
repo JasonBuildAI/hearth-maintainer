@@ -1,0 +1,45 @@
+{
+  "name": "hearth-maintainer",
+  "version": "0.1.0",
+  "description": "A Hearth-native worker plugin for evidence-driven repository maintenance.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=22.23.2"
+  },
+  "files": [
+    "dist/index.js",
+    "hearth.plugin.json",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "hearth": {
+    "manifest": "hearth.plugin.json"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:contract": "vitest run tests/contract",
+    "test:fault": "vitest run tests/fault",
+    "test:all": "vitest run",
+    "eval:check": "node scripts/check-eval.mjs",
+    "eval": "node scripts/run-eval.mjs",
+    "dogfood:status": "node scripts/dogfood-status.mjs",
+    "package:audit": "node scripts/package-audit.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:all && npm run eval:check && npm run eval && npm run build && npm run package:audit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^24.10.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

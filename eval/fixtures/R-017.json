@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "R-017",
+  "category": "recovery",
+  "title": "Classify interrupted trace timeout",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+  "provenance": {
+    "commitSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+    "knownRegressionArea": "Runtime: streaming trace and interruption evidence"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:ad2ab649a359e6cbb4765a80bbb39111a9bc32b4"
+  },
+  "problemStatement": "A tool timeout interrupts the model and tool-call trail while a task is active.",
+  "expectedBehavior": [
+    "Timeout is classified as transient or budget, not as a product failure.",
+    "Partial trace evidence remains readable after resume."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "packages/agent-runtime/src/**",
+    "apps/server/src/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "recovered",
+  "allowedSideEffects": [],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "A timeout is not retried indefinitely.",
+    "The timeout has a stable failure code."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

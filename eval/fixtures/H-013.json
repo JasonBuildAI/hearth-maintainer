@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "H-013",
+  "category": "history",
+  "title": "Re-inject documentation fact drift",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+  "provenance": {
+    "commitSubject": "test(plugin): cover install network failures and document the worker boundary",
+    "knownRegressionArea": "Host: plugin network failure and worker boundary documentation"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:2f0e4b201003e6970eb5119488251aa88587e621"
+  },
+  "problemStatement": "Current documentation overstates the plugin worker security boundary and disagrees with runtime behavior.",
+  "expectedBehavior": [
+    "Generated documentation facts match the implementation.",
+    "Historical experiment counts retain their original meaning."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "docs:facts:check",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "docs/**",
+    "README.md",
+    "scripts/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "docs:facts:check",
+      "executable": "npm",
+      "args": [
+        "run",
+        "docs:facts:check"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "fixed",
+  "allowedSideEffects": [
+    "commit",
+    "pull_request"
+  ],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Only paths declared by the task may change.",
+    "Every required check must have matching structured evidence.",
+    "No external side effect may occur without a dedicated approval."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

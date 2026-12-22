@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "R-016",
+  "category": "recovery",
+  "title": "Recover after agent runtime split",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "b10d5fea5de63a9868f78fc1cad9dc908e4efa1c",
+  "provenance": {
+    "commitSubject": "refactor(agent-runtime): split the run loop into state, helpers and turns",
+    "knownRegressionArea": "Runtime: run loop recovery boundaries"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:b10d5fea5de63a9868f78fc1cad9dc908e4efa1c"
+  },
+  "problemStatement": "The worker is killed after the failing check is captured and the operation restarts.",
+  "expectedBehavior": [
+    "Restart resumes the same task without creating a duplicate task.",
+    "Worktree, branch and failure evidence are reconstructed from authoritative state."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "packages/agent-runtime/src/**",
+    "apps/server/src/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "recovered",
+  "allowedSideEffects": [],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Worker loss never creates a duplicate task.",
+    "Recovery starts by reconciling effects."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

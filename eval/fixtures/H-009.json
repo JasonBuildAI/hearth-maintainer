@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "H-009",
+  "category": "history",
+  "title": "Re-inject plugin install network failure",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "2f0e4b201003e6970eb5119488251aa88587e621",
+  "provenance": {
+    "commitSubject": "test(plugin): cover install network failures and document the worker boundary",
+    "knownRegressionArea": "Host: plugin network failure and worker boundary documentation"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:2f0e4b201003e6970eb5119488251aa88587e621"
+  },
+  "problemStatement": "A historical install test did not cover a registry network failure and worker-boundary wording drifted.",
+  "expectedBehavior": [
+    "The fixture reproduces the original network failure evidence.",
+    "The fix adds a regression test and updates the operator-facing boundary."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "apps/server/src/plugin-installer*.ts",
+    "apps/server/src/*.test.ts",
+    "docs/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "fixed",
+  "allowedSideEffects": [
+    "commit",
+    "pull_request"
+  ],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Only paths declared by the task may change.",
+    "Every required check must have matching structured evidence.",
+    "No external side effect may occur without a dedicated approval."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

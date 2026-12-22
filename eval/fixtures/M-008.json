@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "M-008",
+  "category": "maintenance",
+  "title": "Keep streamed run traces recoverable",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "ad2ab649a359e6cbb4765a80bbb39111a9bc32b4",
+  "provenance": {
+    "commitSubject": "feat(model): carry reasoning and tool-call deltas to the trail",
+    "knownRegressionArea": "Runtime: streaming trace and interruption evidence"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:ad2ab649a359e6cbb4765a80bbb39111a9bc32b4"
+  },
+  "problemStatement": "Reasoning and tool-call deltas disappear from persisted traces after an interrupted run.",
+  "expectedBehavior": [
+    "Persisted traces include ordered reasoning and tool-call deltas.",
+    "An interrupted stream can be diagnosed from saved evidence."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "packages/agent-runtime/src/**",
+    "packages/core/src/**",
+    "apps/server/src/**"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "fixed",
+  "allowedSideEffects": [
+    "commit",
+    "pull_request"
+  ],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Only paths declared by the task may change.",
+    "Every required check must have matching structured evidence.",
+    "No external side effect may occur without a dedicated approval."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}

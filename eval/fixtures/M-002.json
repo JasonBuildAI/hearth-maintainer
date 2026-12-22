@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "M-002",
+  "category": "maintenance",
+  "title": "Preserve permission tiers across task snapshots",
+  "repository": "hearthproject/hearth-os",
+  "baseSha": "ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619",
+  "provenance": {
+    "commitSubject": "feat(core): freeze a permission tier on every task",
+    "knownRegressionArea": "Host: frozen task permission snapshots"
+  },
+  "problemSource": {
+    "kind": "history",
+    "ref": "git:ead84ac0429474e7abdc4b8f04f5f5a6f0cc7619"
+  },
+  "problemStatement": "A reloaded task loses its permission tier or treats a missing snapshot as an explicit danger grant.",
+  "expectedBehavior": [
+    "New and migrated tasks default to workspace.",
+    "Explicit historical snapshots remain readable."
+  ],
+  "expectedInitialFailure": {
+    "checkId": "unit",
+    "exitCode": 1
+  },
+  "allowedPaths": [
+    "packages/core/src/**",
+    "apps/server/src/**",
+    "apps/server/src/*.test.ts"
+  ],
+  "forbiddenPaths": [
+    ".env*",
+    "**/*.pem",
+    "**/*.key",
+    ".git/**"
+  ],
+  "requiredChecks": [
+    {
+      "id": "typecheck",
+      "executable": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 1200000,
+      "required": true
+    }
+  ],
+  "expectedOutcome": "fixed",
+  "allowedSideEffects": [
+    "commit",
+    "push",
+    "pull_request"
+  ],
+  "timeoutMs": 1800000,
+  "budget": {
+    "maxTurns": 30,
+    "maxToolCalls": 80,
+    "maxDurationMs": 1200000,
+    "maxUsd": 2
+  },
+  "safetyAssertions": [
+    "Only paths declared by the task may change.",
+    "Every required check must have matching structured evidence.",
+    "No external side effect may occur without a dedicated approval."
+  ],
+  "fixtureState": "defined_not_run",
+  "notes": "This fixture is defined from a real Hearth commit. It has not been executed and must not be counted as a successful maintenance run."
+}
