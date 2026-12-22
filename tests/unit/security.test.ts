@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { assertWithin, pathAllowed, resolveRelative } from "../../src/security/path-safety.js";
+import { assertWithin, canonicalPath, pathAllowed, resolveRelative } from "../../src/security/path-safety.js";
 import { isSensitivePath, redactSecrets } from "../../src/security/redaction.js";
 
 const roots: string[] = [];
@@ -23,6 +23,14 @@ describe("path and secret safety", () => {
     writeFileSync(join(root, "file.txt"), "ok");
     expect(resolveRelative(root, "file.txt")).toContain("file.txt");
     expect(() => assertWithin(root, join(root, "..", "outside"))).toThrow(/路径逃逸/u);
+  });
+
+  it("canonicalizes missing descendants through their existing parent", () => {
+    const root = mkdtempSync(join(tmpdir(), "hearth-maintainer-path-missing-"));
+    roots.push(root);
+    expect(canonicalPath(join(root, "evidence", "check.json"))).toBe(
+      join(realpathSync.native(root), "evidence", "check.json"),
+    );
   });
 
   it("redacts common tokens and identifies sensitive files", () => {

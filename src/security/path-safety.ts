@@ -1,5 +1,5 @@
 import { existsSync, lstatSync, realpathSync } from "node:fs";
-import { isAbsolute, relative, resolve } from "node:path";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 import { MaintainerError } from "../errors.js";
 
 function comparisonPath(value: string): string {
@@ -9,12 +9,21 @@ function comparisonPath(value: string): string {
 
 export function canonicalPath(value: string): string {
   const absolute = resolve(value);
-  if (!existsSync(absolute)) return absolute;
-  try {
-    return realpathSync.native(absolute);
-  } catch {
-    return absolute;
+  const missingParts: string[] = [];
+  let existing = absolute;
+  while (!existsSync(existing)) {
+    const parent = dirname(existing);
+    if (parent === existing) break;
+    missingParts.unshift(basename(existing));
+    existing = parent;
   }
+  let canonical = existing;
+  try {
+    canonical = realpathSync.native(existing);
+  } catch {
+    // Keep the nearest resolvable ancestor when the path cannot be canonicalized.
+  }
+  return resolve(canonical, ...missingParts);
 }
 
 export function isWithin(root: string, candidate: string): boolean {
